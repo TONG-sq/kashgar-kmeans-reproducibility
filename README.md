@@ -1,43 +1,49 @@
-# Reproducible K-means Analysis for Kashgar Old City Regional Colors
+# Kashgar Old City Color Analysis — Reproducibility Package
 
-This repository contains the Python implementation and RGB dataset used to reproduce the K-means clustering analysis reported in the accompanying research paper.
+This repository provides the RGB dataset, Python reimplementation, and validation scripts for the revised manuscript.
 
-## Files
+## Repository files
 
-- `kashgar_kmeans_reproducible.py` — executable Python script for RGB data validation, K=2–10 model evaluation, K=4 clustering, centroid and category-distribution export, and 20-seed initialization-stability analysis using pairwise adjusted Rand indices (ARI).
-- `Kashgar_RGB_Dataset.xlsx` — the 300-record RGB dataset used as the script input.
-- `requirements.txt` — Python package requirements.
+- `Kashgar_RGB_Dataset.xlsx` — the 300-record RGB dataset (60 source images × 5 representative colors). Keep the existing copy if it is unchanged.
+- `kashgar_kmeans_reproducible.py` — validates the RGB/HEX data, evaluates K=2–10, fits K=4, exports cluster/category summaries, and evaluates 20 random initializations (190 pairwise ARI comparisons).
+- `kashgar_association_validation.py` — reconstructs the 5×4 category–cluster table, computes Pearson's chi-square and Cramér's V, performs 200,000 image-block permutations, and applies Holm correction to 20 cell-wise permutation tests.
+- `phase2_color_validation_512.py` — evaluates each source image against its five-color palette using CIEDE2000 in CIELAB.
+- `Y_filename_mapping.csv` — maps hashed Y-category image filenames to Excel IDs Y001–Y012 using exact decoded-pixel matches.
+- `Kashgar_Kmeans_Reimplementation_Results_Verified.xlsx` — verified K-selection and 20-seed stability output.
+- `kashgar_association_validation_results.xlsx` — verified association and image-block permutation output.
+- `Figure4_category_cluster_compact.png` — compact category-by-cluster heatmap used in the revised manuscript.
+- `requirements.txt` — Python dependencies.
 
-## Environment
+## Run the analyses
 
-The reported computational run used Python 3.13.5, pandas 2.2.3, NumPy 2.3.5, scikit-learn 1.8.0, and openpyxl.
+Install dependencies:
 
-## Reproduction
+```bash
+pip install -r requirements.txt
+```
 
-1. Install Python 3.13 or a compatible Python 3 version.
-2. Install dependencies:
+Run K-means and model stability:
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+```bash
+python kashgar_kmeans_reproducible.py
+```
 
-3. Place the script and Excel workbook in the same directory.
-4. Run:
+Run category–cluster association:
 
-   ```bash
-   python kashgar_kmeans_reproducible.py
-   ```
+```bash
+python kashgar_association_validation.py
+```
 
-   Or specify the workbook path explicitly:
+Run pixel-level representative-color validation:
 
-   ```bash
-   python kashgar_kmeans_reproducible.py Kashgar_RGB_Dataset.xlsx
-   ```
+```bash
+python phase2_color_validation_512.py --images-zip KASHGAR-COLOR-2.zip
+```
 
-The script exports the K-value metrics, K=4 sample assignments, cluster centroids, category-level cluster distribution (when the category column is available), and stability summary to the current directory.
+The pixel-level validation additionally requires `KASHGAR-COLOR-2.zip` (the 60 original source images) in the repository root. This archive is not included in this upload package because it is approximately 114 MB. GitHub blocks individual files larger than 100 MiB; use Git LFS or an appropriate external data repository if you are authorized to publicly share the source images. The K-means and category-association scripts do not require this image archive.
 
-## Notes
+## Important interpretation
 
-The script implements the standard K-means algorithm using scikit-learn; it does not propose a new clustering algorithm. The computational contribution reported in the paper is the reproducible workflow combining RGB data validation, model selection, cluster interpretation, and initialization-stability evaluation.
+The global image-block permutation test supports a weak overall association between cultural category and cluster membership. The 20 cell-wise tests do **not** identify an individually significant category–cluster cell after Holm correction (minimum adjusted p = 0.1054). The adjusted-residual heatmap is descriptive, not evidence of cell-wise significance.
 
-Before making this repository public, ensure that all authors have permission to share the Excel dataset and that it contains no restricted or confidential information.
+The K-means script is a documented reimplementation using the supplied spreadsheet and stated parameters; it is not a recovered copy of undocumented historical source code.
