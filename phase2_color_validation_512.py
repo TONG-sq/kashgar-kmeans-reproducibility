@@ -36,6 +36,13 @@ if len(D) != 300 or D['图片编号'].nunique() != 60:
     raise ValueError('Expected 300 RGB records from 60 images.')
 if not (D.groupby('图片编号').size() == 5).all():
     raise ValueError('Each image must contain exactly five color records.')
+if not (D.groupby('图片编号')['色号序号'].nunique() == 5).all():
+    raise ValueError('Each image must contain five unique swatch indices.')
+if not (D.groupby('图片编号')['类别名称'].nunique() == 1).all():
+    raise ValueError('Each image ID must belong to exactly one category.')
+category_image_counts = D.groupby('类别名称')['图片编号'].nunique()
+if len(category_image_counts) != 5 or not (category_image_counts == 12).all():
+    raise ValueError('Expected 12 images in each of five categories.')
 
 ymap_df = pd.read_csv(args.y_mapping)
 y_map = dict(zip(ymap_df['Excel_ID'].astype(str), ymap_df['matched_archive_file'].astype(str)))

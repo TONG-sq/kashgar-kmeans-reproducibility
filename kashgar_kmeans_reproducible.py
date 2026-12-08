@@ -22,10 +22,22 @@ PARAMS = dict(init="k-means++", n_init=10, max_iter=300,
 
 def main():
     df = pd.read_excel(INPUT)
-    required = ["图片编号", "类别名称", *FEATURES]
+    required = ["图片编号", "类别名称", "色号序号", "HEX", *FEATURES]
     missing = [c for c in required if c not in df.columns]
     if missing:
         raise ValueError(f"Missing columns: {missing}")
+
+    if len(df) != 300 or df["图片编号"].nunique() != 60:
+        raise ValueError("Expected 300 swatches from 60 source images.")
+    if not (df.groupby("图片编号").size() == 5).all():
+        raise ValueError("Each image must contain exactly five swatches.")
+    if not (df.groupby("图片编号")["色号序号"].nunique() == 5).all():
+        raise ValueError("Each image must contain five unique swatch indices.")
+    if not (df.groupby("图片编号")["类别名称"].nunique() == 1).all():
+        raise ValueError("Each image ID must belong to exactly one category.")
+    category_image_counts = df.groupby("类别名称")["图片编号"].nunique()
+    if len(category_image_counts) != 5 or not (category_image_counts == 12).all():
+        raise ValueError("Expected 12 source images in each of five categories.")
 
     X = df[FEATURES].to_numpy(dtype=np.float64)
     if X.shape != (300, 3):

@@ -1,0 +1,21 @@
+﻿Check,Result,Notes
+RGB records,300,60 images × 5 swatches
+Unique image IDs,60,12 images in each of five categories
+Swatches per image,5,All 60 images
+Images per category,12,"Door decorations, alleys, markets, cuisine, handicrafts"
+Missing RGB values,0,No missing values
+R range,2–255,"Within [0,255]"
+G range,0–231,"Within [0,255]"
+B range,0–242,"Within [0,255]"
+Distinct RGB triplets,273,Verified from source workbook
+HEX/RGB consistency,Pass,All 300 HEX strings encode the listed RGB values
+Source image mapping,60/60,60 unique files; extra X009 crop variant excluded
+Unique decoded source images,60,No duplicate decoded pixel arrays among selected images
+K4 cluster counts,73 / 124 / 30 / 73,C1 / C2 / C3 / C4
+K4 cluster shares,24.33% / 41.33% / 10.00% / 24.33%,C1 / C2 / C3 / C4
+Mean ARI across 190 comparisons,0.991482,20 random initializations
+Image-block permutation p,0.01308493,"200,000 permutations; random seed 20261207"
+Minimum Holm-adjusted cell p,0.105399,No individual cell significant at 0.05
+Adobe five-swatch coverage at ΔE00≤20,75.2624%,Unweighted mean across 60 images
+Five-center pixel-KMeans reference coverage at ΔE00≤20,97.6259%,"Unweighted mean across 60 images; comparator, not ground truth"
+K4 leave-one-category-out coverage at ΔE00≤20,70.4679%,Unweighted mean across 60 held-out images

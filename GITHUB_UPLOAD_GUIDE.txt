@@ -1,0 +1,17 @@
+GITHUB UPLOAD GUIDE — COMPLETE 33-FILE PACKAGE
+
+Target repository:
+https://github.com/TONG-sq/kashgar-kmeans-reproducibility
+
+1. Download and extract Kashgar_GitHub_Complete_Repository_33files.zip.
+2. Open the repository above and sign in to GitHub.
+3. Choose Add file > Upload files.
+4. Drag the CONTENTS of the extracted folder (including subfolders such as results/, phase2_validation_results/, palette_benchmark_results/, and k4_loco_results/) into the upload area. Do not upload the ZIP as a single file.
+5. GitHub will show files with the same names as existing repository files. This package is the consolidated update: use the new versions from this package to replace same-named older files. Keep all newly added files and folders.
+6. Enter this commit message: Update reproducibility code and add Section 3.4 validation.
+7. Click Commit changes and then inspect the repository file list and README.
+
+The merged package contains 33 files after duplicate names are consolidated. It includes the prior repository code and the new Section 3.4 validation code/results.
+
+IMPORTANT — SOURCE IMAGE ARCHIVE
+KASHGAR-COLOR-2.zip (~119 MB) is not included because GitHub rejects ordinary files larger than 100 MiB. The RGB workbook and Y_filename_mapping.csv ARE included. The image archive is needed only for image-pixel validation / LOCO commands. Keep it locally, or if public redistribution is authorized, use Git LFS or a persistent external data repository. Do not upload it as an ordinary file through the browser.
